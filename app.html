@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClinikApp Patient</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <nav class="navbar">
+      <div class="nav-brand">
+        <a href="index.html">ClinikApp</a>
+      </div>
+      <div class="nav-menu">
+        <a href="#" class="nav-link active">Inicio</a>
+        <a href="#" class="nav-link">Perfil</a>
+        <a href="#" class="nav-link">Ajustes</a>
+      </div>
+    </nav>
+
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div style="padding: 0 24px 20px;">
+          <p style="font-weight: 500; color: var(--text-secondary);">Paciente</p>
+          <h3>Juan Pérez</h3>
+        </div>
+        <ul class="sidebar-menu">
+          <li class="menu-item active">
+            <a href="#dashboard">Resumen</a>
+          </li>
+          <li class="menu-item">
+            <a href="#citas">Mis Citas</a>
+          </li>
+          <li class="menu-item">
+            <a href="#historial">Historial Médico</a>
+          </li>
+          <li class="menu-item">
+            <a href="#recetas">Recetas</a>
+          </li>
+        </ul>
+      </aside>
+
+      <main class="app-main">
+        <div class="page-header">
+          <h1>Resumen de Salud</h1>
+          <button class="btn btn-primary" id="refreshBtn">Actualizar Datos</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Próxima Cita</div>
+            <div class="stat-value" id="nextAppointment" style="font-size: 1.5rem;">Cargando...</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Puntaje Bienestar</div>
+            <div class="stat-value" id="wellnessScore">-</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Mensajes Nuevos</div>
+            <div class="stat-value" id="newMessages">-</div>
+          </div>
+        </div>
+
+        <div class="content-section">
+          <h2>Actividad Reciente</h2>
+          <div id="activityList" class="activity-list">
+            <div class="loading">Cargando actividad...</div>
+          </div>
+        </div>
+
+        <div class="content-section">
+          <h2>Accesos Rápidos</h2>
+          <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+            <button class="btn btn-secondary">📅 Agendar Cita</button>
+            <button class="btn btn-secondary">💊 Ver Medicamentos</button>
+            <button class="btn btn-secondary">💬 Chat con Doctor</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="components/utils.js"></script>
+  <script src="api/client.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
